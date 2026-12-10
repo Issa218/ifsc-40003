@@ -1,39 +1,41 @@
-name: Fetch RSS Feeds
+name: Update feeds
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+    - cron: "*/30 * * * *"  # every 30 minutes (GitHub may delay scheduled runs a few minutes)
+  workflow_dispatch:           # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-feeds
+  cancel-in-progress: false
+
 jobs:
-  fetch:
+  update:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cyber-dash   # fetch_feeds.py and index.html live in this folder
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-        env:
-          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      - uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        env:
-          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install feedparser requests
+      - name: Collect feeds into cyber-dash/data/feeds.json
+        run: python3 fetch_feeds.py
 
-      - name: Fetch feeds
-        run: python fetch_feeds.py
-
-      - name: Commit feeds.json
+      - name: Commit the new data
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add feeds.json
-          git diff --staged --quiet || git commit -m "chore: update feeds [skip ci]"
-          git push
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add data/feeds.json
+          git diff --staged --quiet || {
+            git commit -m "Update feeds"
+            git pull --rebase
+            git push
+          }
+          
