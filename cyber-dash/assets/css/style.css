@@ -1,120 +1,354 @@
-  .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: #0000001a;
-        border: solid rgba(0, 0, 0, 0.15);
-        border-width: 1px 0;
-        box-shadow:
-          inset 0 0.5em 1.5em #0000001a,
-          inset 0 0.125em 0.5em #00000026;
-      }
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-      .bi {
-        vertical-align: -0.125em;
-        fill: currentColor;
-      }
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-      .bd-mode-toggle .bi {
-        width: 1em;
-        height: 1em;
-      }
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-      .bi {
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
+:root{
+  --background-color:#E2E8F0;
+  --detail-color1: #0F172A;
+  --detail-color2:#3B82F6;
+  --detail-color3:#1E293B;
+  --text:#010101;
+  --cp-side: #141a29;
+  --cp-side-2: #1d2538;
+  --cp-red: #dc3545;
+  --cp-orange: #fd7e14;
+  --cp-blue: #3b6fd8;
+  --cp-teal: #1aa6a6;
+  --cp-purple: #8e44ad;
 }
 
-/*
- * Sidebar
- */
 
-@media (min-width: 768px) {
-  .sidebar .offcanvas-lg {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 48px;
-  }
-  .navbar-search {
-    display: block;
-  }
+body { 
+  background: var(--background-color); 
+}
+
+
+.bi { 
+  display: inline-block; 
+  vertical-align: -0.125em; 
+}
+
+/* Top bar */
+.topbar { 
+  background: var(--detail-color1); 
+}
+
+.topbar .navbar-brand {
+  padding-top: .75rem; 
+  padding-bottom: .75rem;
+}
+
+.topbar-logo {
+  object-fit: contain;
+}
+
+
+/* Sidebar */
+.sidebar { 
+  background: var(--detail-color3); 
+  min-height: calc(100vh - 48px); 
+}
+
+
+.sidebar-inner { 
+  background: var(--detail-color2);
 }
 
 .sidebar .nav-link {
-  font-size: .875rem;
-  font-weight: 500;
+  font-size: .9rem; 
+  font-weight: 500; 
+  color: #c3c9d9;
+  padding: .7rem 1.1rem; 
+  border-left: 3px solid transparent;
 }
 
-.sidebar .nav-link.active {
-  color: #2470dc;
+.sidebar .nav-link:hover { 
+  color: #fff; 
+  background: var(--detail-color3); 
 }
 
-.sidebar-heading {
-  font-size: .75rem;
+.sidebar .nav-link.active { 
+  color: #fff;
+   background: var(--detail-color3); 
+   border-left-color: var(--cp-red); 
+  }
+
+
+/* Cards */
+.card { 
+  border: 0; 
+  border-radius: .75rem; 
+  box-shadow: 0 1px 3px rgba(20,26,41,.08); 
 }
 
-/*
- * Navbar
- */
-
-.navbar-brand {
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-  background-color: rgba(0, 0, 0, .25);
-  box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+.filterbar .btn-outline-dark.active { 
+  background: var(--cp-side); 
+  color: #fff; 
 }
 
-.navbar .form-control {
-  padding: .75rem 1rem;
+.kpi { 
+  cursor: pointer; 
+  transition: transform .1s;
+ }
+
+.kpi:hover { 
+  transform: translateY(-2px); 
+}
+
+.kpi .kpi-icon { 
+  font-size: 1.25rem; 
+}
+
+.kpi .kpi-val { 
+  font-size: 1.6rem; 
+  font-weight: 700; 
+  line-height: 1.1; 
+}
+
+.kpi .kpi-label { 
+  font-size: .8rem; 
+  color: #5b6275; 
+}
+
+.kpi .kpi-sub { 
+  font-size: .7rem; 
+  color: #8b93a7; 
+}
+
+
+/* Map */
+.map-wrap { 
+  position: relative; 
+  background: #fff; 
+}
+
+#map { 
+  width: 100%; 
+  height: auto; 
+  max-height: 520px; 
+  display: block;
+   cursor: grab; 
+  }
+
+#map .country { 
+  stroke: #fff; 
+  stroke-width: .4; 
+  transition: fill .2s;
+ }
+
+
+#map .country:hover { 
+  stroke: #141a29; 
+  stroke-width: 1; 
+}
+
+#map .arc { 
+  fill: none; 
+  stroke: #2a9d6f; 
+  stroke-width: 1; 
+  stroke-dasharray: 4 4; 
+  opacity: .75; 
+  animation: dash 1.2s linear infinite; 
+}
+
+
+@keyframes dash { 
+  to { stroke-dashoffset: -16; }  /*  defines an offset for the starting point of the rendering of an SVG element's associated dash array (MDN Docs)*/
+}
+
+
+#map .pulse { 
+  fill: rgba(220,53,69,.35); 
+  stroke: rgba(220,53,69,.6); 
+  pointer-events: none;   /*  controls whether an HTML or SVG element can react to mouse, touch */
+}
+
+.map-zoom { 
+  position: absolute; 
+  top: 8px; 
+  left: 8px;
+   z-index: 2; 
+   display: flex; 
+   flex-direction: column; 
+   gap: 4px; 
+  }
+
+.map-tip {
+  position: absolute; 
+  z-index: 3; 
+  pointer-events: none;   /*  controls whether an HTML or SVG element can react to mouse, touch */
+  background: #141a29; 
+  color: #fff;
+  font-size: .75rem; 
+  padding: .35rem .55rem;
+   border-radius: .35rem; 
+   white-space: nowrap;
+}
+
+.map-msg { 
+  position: absolute;
+   inset: 0; 
+   display: flex; 
+   align-items: center; 
+   justify-content: center; 
+   color: #8b93a7; 
+   pointer-events: none; 
+  }
+
+.map-legend .dot {
+   display: inline-block; 
+   width: .7rem; 
+   height: .7rem; 
+   border-radius: 2px; 
+   margin-right: .3rem; 
+  }
+
+.map-legend .dash { 
+  display: inline-block; 
+  width: 1.4rem; 
+  border-top: 2px dashed #2a9d6f; 
+  margin-right: .3rem; 
+  vertical-align: middle;
+}
+
+/* Rank list */
+.rank-tabs .nav-link {
+   font-size: .8rem; 
+   padding: .35rem .75rem; 
+   color: #3a4156; 
+   background: #eef0f6; 
+   margin-right: .35rem; 
+  }
+
+.rank-tabs .nav-link.active {
+   background: var(--cp-side); 
+   color: #fff; 
+  }
+
+.rank-list {
+   max-height: 430px; 
+   overflow-y: auto; 
+  }
+
+.rank-item {
+   padding: .55rem .7rem; 
+   border: 1px solid #edf0f6; 
+   border-radius: .5rem; 
+   margin-bottom: .5rem; 
+  }
+
+.rank-item:hover { 
+  background: #f6f7fb; 
+}
+
+.rank-item .rank-top { 
+  display: flex; 
+  justify-content: space-between; 
+  font-size: .8rem; 
+}
+
+.rank-item .rank-sub { 
+  font-size: .7rem; 
+  color: #8b93a7; 
+}
+
+.rank-bar { 
+  height: 6px; 
+  background: #eef0f6; 
+  border-radius: 3px;
+   margin-top: .3rem; 
+   overflow: hidden; 
+  }
+
+.rank-bar > span {
+   display: block; 
+   height: 100%; 
+   border-radius: 3px; 
+  }
+
+
+/* Tables */
+.attack-table td {
+   vertical-align: top; 
+  }
+
+.attack-table a { 
+  color: inherit; 
+  font-weight: 600; 
+  text-decoration: none;
+ }
+
+.attack-table a:hover { 
+  text-decoration: underline; 
+}
+
+.tag { 
+  font-size: .68rem; 
+  font-weight: 600; 
+  padding: .15rem .45rem; 
+  border-radius: 1rem; 
+  color: #fff; 
+  white-space: nowrap; 
+  display: inline-block; 
+  margin: 0 .2rem .2rem 0; 
+}
+
+.tag-Ransomware { 
+  background: var(--cp-red); 
+}
+
+.tag-Data-Breach { 
+  background: var(--cp-orange); }
+
+.tag-Industry-Attack { 
+  background: var(--cp-blue); 
+}
+
+.tag-Government-Attack {
+   background: var(--cp-teal); 
+  }
+
+.chip {
+  font-size: .72rem; 
+  background: #eef0f6; 
+  border-radius: 1rem; 
+  padding: .15rem .55rem; 
+  display: inline-block; 
+  margin: 0 .2rem .2rem 0; 
+}
+
+.chip.removable { 
+  background: var(--cp-side); 
+  color: #fff; 
+}
+
+.news-card .card-body { 
+  font-size: .85rem; 
+}
+
+.news-card .title { 
+  font-weight: 600; 
+  color: inherit;
+   text-decoration: none;
+   }
+
+.news-card .title:hover { 
+  text-decoration: underline;
+}
+
+.stat-line { 
+  display: flex; 
+  justify-content: space-between; 
+  font-size: .8rem; 
+  padding: .25rem 0; 
+  border-bottom: 1px dashed #e3e6ef; 
+}
+
+
+/* Media Queries */
+
+
+@media (min-width: 768px) {
+  .sidebar .offcanvas-md { 
+    position: sticky; 
+    top: 48px; 
+    height: calc(100vh - 48px); 
+  }
+
 }
