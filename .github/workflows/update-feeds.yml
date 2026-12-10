@@ -2,8 +2,8 @@ name: Update feeds
 
 on:
   schedule:
-    - cron: "*/30 * * * *"  # every 30 minutes (GitHub may delay scheduled runs a few minutes)
-  workflow_dispatch:           # lets you run it by hand from the Actions tab
+    - cron: "0 */12 * * *"   # runs every 12 hours (GitHub may delay scheduled runs a few minutes)
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
